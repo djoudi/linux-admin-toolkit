@@ -1,0 +1,11 @@
+# Daily system health report at 08:00
+0 8 * * * /path/to/linux-admin-toolkit/scripts/server-health.sh >> /var/log/linux-admin-health.log 2>&1
+
+# PostgreSQL daily backup at 01:30
+30 1 * * * BACKUP_DIR=/backups/postgresql /path/to/linux-admin-toolkit/scripts/backup-postgres.sh my_database
+
+# Disk alert every hour
+0 * * * * /path/to/linux-admin-toolkit/scripts/disk-alert.sh 80
+
+# Weekly Docker cleanup every Sunday at 03:00
+0 3 * * 0 /path/to/linux-admin-toolkit/scripts/docker-cleanup.sh
